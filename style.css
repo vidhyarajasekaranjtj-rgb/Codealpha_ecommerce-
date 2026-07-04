@@ -1,0 +1,177 @@
+:root {
+  --accent: #1a5d3a;
+  --accent-dark: #0f3d26;
+  --bg: #fafaf8;
+  --card-bg: #ffffff;
+  --border: #e3e1db;
+  --text: #1f1f1f;
+  --muted: #6b6b6b;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--accent-dark);
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+header a { color: #fff; text-decoration: none; }
+
+.logo { font-size: 1.4rem; font-weight: 700; }
+
+nav { display: flex; gap: 1.25rem; align-items: center; }
+
+nav a, nav button {
+  color: #fff;
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+nav a:hover, nav button:hover { text-decoration: underline; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.search-bar button, .btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn:hover, .search-bar button:hover { background: var(--accent-dark); }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.product-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+.product-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+
+.product-card .info { padding: 0.9rem; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+
+.product-card h3 { margin: 0; font-size: 1rem; }
+
+.price { font-weight: 700; color: var(--accent-dark); }
+
+.category-tag {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.product-detail { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+
+.product-detail img { width: 380px; max-width: 100%; border-radius: var(--radius); }
+
+.product-detail .details { flex: 1; min-width: 260px; }
+
+.product-detail h1 { margin-top: 0; }
+
+.qty-row { display: flex; align-items: center; gap: 0.75rem; margin: 1.25rem 0; }
+
+.qty-row input { width: 60px; padding: 0.4rem; border: 1px solid var(--border); border-radius: var(--radius); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+
+th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+
+.cart-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; vertical-align: middle; margin-right: 0.6rem; }
+
+.cart-item-name { display: inline-flex; align-items: center; }
+
+.cart-total { text-align: right; font-size: 1.2rem; font-weight: 700; margin-top: 1rem; }
+
+.empty-state { text-align: center; color: var(--muted); padding: 3rem 1rem; }
+
+form.auth-form {
+  max-width: 380px;
+  margin: 2rem auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+form.auth-form input {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.message { padding: 0.7rem 1rem; border-radius: var(--radius); margin-bottom: 1rem; }
+.message.error { background: #fbe4e2; color: #8a2e22; }
+.message.success { background: #e2f4e8; color: #1a5d3a; }
+
+.order-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  background: var(--card-bg);
+}
+
+.order-card .order-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.remove-link { color: #b3413a; cursor: pointer; font-size: 0.85rem; background: none; border: none; }

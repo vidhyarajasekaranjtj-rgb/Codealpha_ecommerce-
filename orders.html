@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Orders</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">🛍️ Simple Store</a>
+  <nav id="auth-area"></nav>
+</header>
+<main>
+  <h1>My Orders</h1>
+  <div id="orders-area">Loading...</div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+async function loadOrders() {
+  const area = document.getElementById('orders-area');
+  try {
+    const orders = await api('/api/orders');
+    if (orders.length === 0) {
+      area.innerHTML = '<p class="empty-state">No orders yet. <a href="/">Start shopping</a>.</p>';
+      return;
+    }
+    area.innerHTML = orders.map((o) => `
+      <div class="order-card">
+        <div class="order-header">
+          <span>Order #${o.id} — ${new Date(o.created_at).toLocaleString()}</span>
+          <span>$${o.total.toFixed(2)} · ${o.status}</span>
+        </div>
+        <ul>
+          ${o.items.map((i) => `<li>${i.name} × ${i.quantity} — $${(i.price_at_purchase * i.quantity).toFixed(2)}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+  } catch (err) {
+    area.innerHTML = `<p class="empty-state">Please <a href="/login.html">log in</a> to view your orders.</p>`;
+  }
+}
+loadOrders();
+</script>
+</body>
+</html>
